@@ -1,4 +1,4 @@
-# Birdice Porperties Landing Page
+# Birdice Properties Landing Page
 Responsive Node.js/Express site based on the supplied screenshot. Features semantic landmarks, skip navigation, focus-visible states, responsive navigation, and reduced-motion support.
 
 ## Requirements
