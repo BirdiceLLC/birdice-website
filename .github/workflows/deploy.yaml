@@ -19,6 +19,10 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    defaults:
+       runs:
+         working-directory: ./app
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
