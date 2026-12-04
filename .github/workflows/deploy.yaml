@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 env:
-  PROJECT_DIR: .
+  APP_DIR: app
   PACKAGE_FILE: package.json
   LOCK_FILE: package-lock.json
   NODE_VERSION: 22
@@ -30,7 +30,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: .
+        working-directory: app
 
     steps:
       - name: Checkout Repository
@@ -41,14 +41,11 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: ${{ env.PROJECT_DIR }}/${{ env.LOCK_FILE }}
+          cache-dependency-path: app/package-lock.json
 
-      - name: Verify Project Files
+      - name: Verify Application Structure
         run: |
-          echo "Project directory: $PROJECT_DIR"
-          echo "Package file: $PACKAGE_FILE"
-          echo "Lock file: $LOCK_FILE"
-
+          echo "Application: $APP_DIR"
           test -f "$PACKAGE_FILE"
           test -f "$LOCK_FILE"
           test -f index.html
@@ -63,16 +60,16 @@ jobs:
       - name: Build Production
         run: npm run build
 
-      - name: Verify Production Output
+      - name: Verify Build Output
         run: |
           test -f index.html
-          echo "Production validation successful."
+          echo "Build validation successful."
 
-      - name: Upload Pages Artifact
+      - name: Upload GitHub Pages Artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ env.PROJECT_DIR }}
+          path: app
 
   deploy:
     name: Deploy to GitHub Pages
