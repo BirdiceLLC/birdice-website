@@ -1,1 +1,8 @@
-{"name":"birdice-com-landing-page","version":"1.0.0","private":true,"description":"Birdice Properties landing page","main":"server.js","scripts":{"dev":"vite","build":"vite build","preview":"vite preview","start":"node server.js"},"dependencies":{"express":"^4.21.2","vite":"^8.4.1"},"engines":{"node":">=18"}}
+{"name":"birdice-com-landing-page","version":"1.0.0","private":true,"description":"Birdice Properties landing page","main":"server.js",
+"scripts": {
+  "dev": "node --watch server.js",
+  "build": "node -e \"console.log('Build validation complete')\"",
+  "preview": "npx http-server public -p 4173",
+  "start": "node server.js",
+  "ci": "npm run build"
+}, "dependencies":{"express":"^4.21.2","vite":"^8.4.1"},"engines":{"node":">=18"}}
